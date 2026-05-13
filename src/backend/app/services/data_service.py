@@ -15,6 +15,12 @@ def parse_dataset(file_bytes: bytes, filename: str) -> DatasetSummary:
     return _build_summary(df, filename)
 
 
+def read_dataframe(file_bytes: bytes, filename: str):
+    """Return raw DataFrame for session storage."""
+    ext = _get_extension(filename)
+    return _read_file(file_bytes, ext)
+
+
 def _get_extension(filename: str) -> str:
     lower = filename.lower()
     for ext in ALLOWED_EXTENSIONS:

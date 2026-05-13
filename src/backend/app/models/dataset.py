@@ -34,3 +34,4 @@ class AIAnalysis(BaseModel):
 class AnalyzeResponse(BaseModel):
     dataset_summary: DatasetSummary
     ai_analysis: AIAnalysis
+    session_id: str

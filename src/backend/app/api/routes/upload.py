@@ -3,7 +3,8 @@ from fastapi import APIRouter, File, Form, HTTPException, UploadFile
 from app.core.config import settings
 from app.models.dataset import AnalyzeResponse
 from app.services.ai_service import analyze_dataset
-from app.services.data_service import parse_dataset
+from app.services.data_service import parse_dataset, read_dataframe
+from app.services.session_store import save_session
 
 router = APIRouter(prefix="/upload", tags=["upload"])
 
@@ -29,4 +30,11 @@ async def analyze(
     dataset_summary = parse_dataset(content, file.filename)
     ai_analysis = await analyze_dataset(dataset_summary, user_context)
 
-    return AnalyzeResponse(dataset_summary=dataset_summary, ai_analysis=ai_analysis)
+    df = read_dataframe(content, file.filename)
+    session_id = save_session(df)
+
+    return AnalyzeResponse(
+        dataset_summary=dataset_summary,
+        ai_analysis=ai_analysis,
+        session_id=session_id,
+    )
